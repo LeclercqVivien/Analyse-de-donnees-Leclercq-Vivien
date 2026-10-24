@@ -35,31 +35,35 @@ echantillons = ouvrirUnFichier("data/Echantillonnage-100-Echantillons.csv")
 #print(echantillons)
 moyennePour = echantillons["Pour"].mean()
 moyennePour = round(moyennePour)
-print(moyennePour)
+print("moyennePour :", moyennePour)
 moyenneContre = echantillons["Contre"].mean()
 moyenneContre = round(moyenneContre)
-print(moyenneContre)
+print("moyenneContre :", moyenneContre)
 moyenneSansOpinion = echantillons["Sans opinion"].mean()
 moyenneSansOpinion = round(moyenneSansOpinion)
-print(moyenneSansOpinion)
+print("moyenneSansOpinion :", moyenneSansOpinion)
 somme = moyennePour + moyenneContre + moyenneSansOpinion
-print(somme)
-frequencePour = round(moyennePour / somme, 2)
-frequenceContre = round(moyenneContre / somme, 2)
-frequenceSansOpinion = round(moyenneSansOpinion / somme, 2)
-print(frequencePour, frequenceContre, frequenceSansOpinion)
+print("somme :", somme)
+frequencePour = moyennePour / somme
+frequenceContre = moyenneContre / somme
+frequenceSansOpinion = moyenneSansOpinion / somme
+print("fréquence Pour :", round(frequencePour, 2))
+print("fréquence Contre :", round(frequenceContre, 2))
+print("fréquence Sans opinion :", round(frequenceSansOpinion, 2))
 popPour = 852
 popContre = 911
 popSansOpinion = 422
 sommePop = popPour + popContre + popSansOpinion
-print(sommePop)
-frequencePopPour = round(popPour / sommePop, 2)
-frequencePopContre = round(popContre / sommePop, 2)
-frequencePopSansOpinion = round(popSansOpinion / sommePop, 2) 
-print(frequencePopPour, frequencePopContre, frequencePopSansOpinion)
-bornInfPour, bornSupPour = intervalleFluctuation(frequencePopPour, 1000)
-bornInfContre, bornSupContre = intervalleFluctuation(frequencePopContre, 1000)
-bornInfSansOpinion, bornSupSansOpinion = intervalleFluctuation(frequencePopSansOpinion, 1000)
+print("sommePop :", sommePop)
+frequencePopPour = popPour / sommePop
+frequencePopContre = popContre / sommePop
+frequencePopSansOpinion = popSansOpinion / sommePop
+print("fréquence Pop Pour :", round(frequencePopPour, 2))
+print("fréquence Pop Contre :", round(frequencePopContre, 2))
+print("fréquence Pop Sans opinion :", round(frequencePopSansOpinion, 2))
+bornInfPour, bornSupPour = intervalleFluctuation(frequencePopPour, somme)
+bornInfContre, bornSupContre = intervalleFluctuation(frequencePopContre, somme)
+bornInfSansOpinion, bornSupSansOpinion = intervalleFluctuation(frequencePopSansOpinion, somme)
 print("Pour :", bornInfPour, bornSupPour)
 print("Contre :", bornInfContre, bornSupContre)
 print("Sans opinion :", bornInfSansOpinion, bornSupSansOpinion)
@@ -74,7 +78,9 @@ print(nEchantillon)
 fPour = premierEchantillon[0]/nEchantillon
 fContre = premierEchantillon[1]/nEchantillon
 fSansOpinion = premierEchantillon[2]/nEchantillon
-print(fPour, fContre, fSansOpinion)
+print("fPour :", fPour)
+print("fContre :", fContre)
+print("fSansOpinion :", fSansOpinion)
 icInfPour, icSupPour = intervalleConfiance(fPour, nEchantillon)
 icInfContre, icSupContre = intervalleConfiance(fContre, nEchantillon)
 icInfSansOpinion, icSupSansOpinion = intervalleConfiance(fSansOpinion, nEchantillon)
