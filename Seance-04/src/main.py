@@ -4,6 +4,7 @@ import pandas as pd
 import math
 import scipy
 import scipy.stats
+import matplotlib.pyplot as plt
 
 # C'est la partie la plus importante dans l'analyse de données. D'une part, elle n'est pas simple à comprendre tant mathématiquement que pratiquement. D'autre, elle constitue une application des probabilités. L'idée consiste à comparer une distribution de probabilité (théorique) avec des observations concrètes. De fait, il faut bien connaître les distributions vues dans la séance précédente afin de bien pratiquer cette comparaison. Les probabilités permettent de définir une probabilité critique à partir de laquelle les résultats ne sont pas conformes à la théorie probabiliste.
 # Il n'est pas facile de proposer des analyses de données uniquement dans un cadre univarié. Vous utiliserez la statistique inférentielle principalement dans le cadre d'analyses multivariées. La statistique univariée est une statistique descriptive. Bien que les tests y soient possibles, comprendre leur intérêt et leur puissance d'analyse dans un tel cadre peut être déroutant.
@@ -102,5 +103,18 @@ print(stat1, stat2)
 print(test1["Test"].describe())
 print(test2["Test"].describe())
 print(test2["Test"].value_counts().sort_index())
+plt.hist(test1["Test"], bins=range(-2, 12), align="left", edgecolor="white")
+plt.title("Histogramme de la série 1")
+plt.xlabel("Valeur")
+plt.ylabel("Nombre d'apparitions")
+plt.savefig("Histogramme-Serie-1.png")
+plt.close()
+plt.hist(test2["Test"], bins=range(1, 16), align="left", edgecolor="white")
+plt.title("Histogramme de la série 2 (échelle logarithmique)")
+plt.xlabel("Valeur")
+plt.ylabel("Nombre d'apparitions")
+plt.yscale("log")
+plt.savefig("Histogramme-Serie-2.png")
+plt.close()
 # Question bonus
 print("Question bonus")
