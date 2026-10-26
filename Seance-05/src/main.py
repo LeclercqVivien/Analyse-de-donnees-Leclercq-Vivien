@@ -48,10 +48,16 @@ def classementPays(ordre1, ordre2):
 
 # Question 2
 print("Question 2")
-
+sipri = ouvrirUnFichier("data/SIPRI-1949-2025.csv")
+print(sipri.head())
 # Question 3
 print("Question 3")
-
+colonne2025 = sipri["2025"]
+valeurs2025 = []
+for valeur in colonne2025:
+    if np.isnan(valeur) == False and valeur != 0:
+        valeurs2025.append(valeur)
+print(len(valeurs2025))
 # "Code ISO" : code ISO du territoire
 # "Country" : territory name
 # "État" : nom du territoire
@@ -60,7 +66,8 @@ print("Question 3")
 
 # Question 4
 print("Question 4")
-
+valeursTriees = ordreDecroissant(valeurs2025)
+print(valeursTriees [0], valeursTriees[-1])
 # Question 5
 print("Question 5")
 
