@@ -50,6 +50,7 @@ def classementPays(ordre1, ordre2):
 print("Question 2")
 sipri = ouvrirUnFichier("data/SIPRI-1949-2025.csv")
 print(sipri.head())
+
 # Question 3
 print("Question 3")
 colonne2025 = sipri["2025"]
@@ -68,15 +69,34 @@ print(len(valeurs2025))
 print("Question 4")
 valeursTriees = ordreDecroissant(valeurs2025)
 print(valeursTriees [0], valeursTriees[-1])
+
 # Question 5
 print("Question 5")
+rangs = list(range(1, len(valeursTriees) + 1))
+plt.plot(rangs, valeursTriees)
+plt.title("Loi rang-taille des dépenses militaires des États (2025)")
+plt.xlabel("Rang")
+plt.ylabel("Dépenses militaires (en millions USD courants)")
+plt.savefig("rang-taille-2025.png", bbox_inches="tight")
+plt.close()
 
 # Question 6
 print("Question 6")
-
+logRangs = conversionLog(rangs)
+logValeurs = conversionLog(valeursTriees)
+plt.plot(logRangs, logValeurs)
+plt.title("Loi rang-taille des dépenses militaires des États (2025), échelle log-log")
+plt.xlabel("ln(Rang)")
+plt.ylabel("ln(Dépenses militaires, millions USD)")
+plt.savefig("rang-taille-2025-log.png", bbox_inches="tight")
+plt.close()
 # Question 7
 print("Question 7")
 # Mettre ici votre réponse argumentée
+
+# Non, pas avec un seul classement, car dans un test comme celui de Spearman ou Kendall, c'est l'écart de rang d'un même pays entre deux classements qui est comparé.
+# Alors, il faudrait réaliser d'autres classements suivant les dépenses militaires des mêmes États pour d'autres années afin de créer les conditions nécessaires à la réalisation d'un test.
+# Toutefois, certains pays n'ont pas de données certaines années ; il faut alors les retirer de l'ensemble des tests, ce qui réduit sa représentativité.
 
 # Question 9
 print("Question 9")
