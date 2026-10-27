@@ -115,10 +115,23 @@ print(pop2007[0:3])
 
 # Question 11
 print("Question 11")
+ordrePop2007 = ordrePopulation(pop2007, etats)
+ordrePop2026 = ordrePopulation(pop2026, etats)
+ordreDens2007 = ordrePopulation(densite2007, etats)
+ordreDens2026 = ordrePopulation(densite2026, etats)
+print(len(ordrePop2007), ordrePop2007[0:3])
+print(len(ordrePop2026), ordrePop2026[0:3])
+print(len(ordreDens2007), ordreDens2007[0:3])
+print(len(ordreDens2026), ordreDens2026[0:3])
 
 # Question 12
 print("Question 12")
-
+comparaison2007 = classementPays(ordrePop2007, ordreDens2007)
+comparaison2007.sort()
+print(len(comparaison2007), comparaison2007[0:3])
+comparaison2026 = classementPays(ordrePop2026, ordreDens2026)
+comparaison2026.sort()
+print(len(comparaison2026), comparaison2026[0:3])
 # Question 13
 print("Question 13")
 
