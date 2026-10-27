@@ -100,9 +100,18 @@ print("Question 7")
 
 # Question 9
 print("Question 9")
+monde = ouvrirUnFichier("data/Le-Monde-HS-Etats-du-monde-2007-2026.csv")
+print(monde.head())
 
 # Question 10
 print("Question 10")
+etats = list(monde["État"])
+pop2007 = list(pd.to_numeric(monde["Pop 2007"], errors="coerce"))
+pop2026 = list(monde["Pop 2026"])
+densite2007 = list(pd.to_numeric(monde["Densité 2007"], errors="coerce"))
+densite2026 = list(monde["Densité 2026"])
+print (etats[0:3])
+print(pop2007[0:3])
 
 # Question 11
 print("Question 11")
