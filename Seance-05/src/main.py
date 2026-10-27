@@ -132,8 +132,27 @@ print(len(comparaison2007), comparaison2007[0:3])
 comparaison2026 = classementPays(ordrePop2026, ordreDens2026)
 comparaison2026.sort()
 print(len(comparaison2026), comparaison2026[0:3])
+
 # Question 13
 print("Question 13")
+rangsPop2007 = []
+rangsDens2007 = []
+for triplet in comparaison2007:
+    rangsPop2007.append(triplet[0])
+    rangsDens2007.append(triplet[1])
+print(rangsPop2007[0:3], rangsDens2007[0:3])
+rangsPop2026 = []
+rangsDens2026 = []
+for triplet in comparaison2026:
+    rangsPop2026.append(triplet[0])
+    rangsDens2026.append(triplet[1])
+print(rangsPop2026[0:3], rangsDens2026[0:3])
 
 # Question 14
 print("Question 14")
+spearman2007 = scipy.stats.spearmanr(rangsPop2007, rangsDens2007)
+kendall2007 = scipy.stats.kendalltau(rangsPop2007, rangsDens2007)
+print("Spearman 2007 : rs =", round(spearman2007.statistic, 2), "p =", round(spearman2007.pvalue, 2))
+spearman2026 = scipy.stats.spearmanr(rangsPop2026, rangsDens2026)
+kendall2026 = scipy.stats.kendalltau(rangsPop2026, rangsDens2026)
+print("Spearman 2026 : rs =", round(spearman2026.statistic, 2), "p =", round(spearman2026.pvalue, 2))
