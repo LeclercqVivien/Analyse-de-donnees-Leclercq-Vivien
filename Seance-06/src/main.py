@@ -5,6 +5,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 import scipy
 import scipy.stats
+from scipy import stats 
 
 def ouvrirUnFichier(nom):
     with open(nom, "r", encoding = "utf-8") as fichier:
@@ -18,8 +19,18 @@ print("Question 1")
 donnees = ouvrirUnFichier("data/pib-vs-energie.csv")
 selection = donnees [["PIB_2022", "Utilisation_d_energie_2022"]]
 print(selection)
+
 # Question 2
 print("Question 2")
+pib_complet = []
+energie_complet = []
+for pib, energie in zip(selection["PIB_2022"], selection["Utilisation_d_energie_2022"]):
+    if not np.isnan(pib) and not np.isnan(energie) :
+        pib_complet.append(pib)
+        energie_complet.append(energie)
+print(len(pib_complet), len(energie_complet))
+resultat = stats.linregress(pib_complet, energie_complet)
+print(resultat)
 
 # Question 3
 print("Question 3")
