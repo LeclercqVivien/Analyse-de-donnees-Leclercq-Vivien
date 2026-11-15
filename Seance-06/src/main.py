@@ -34,6 +34,10 @@ print(resultat)
 
 # Question 3
 print("Question 3")
+print("Pente :", resultat.slope)
+print("Ordonnée à l'origine :", resultat.intercept)
+print("Coefficient r :", round(resultat.rvalue, 3))
+print("r² :", round(resultat.rvalue ** 2, 3))
 
 # Question 4
 print("Question 4")
