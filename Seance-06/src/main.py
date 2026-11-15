@@ -41,9 +41,19 @@ print("r² :", round(resultat.rvalue ** 2, 3))
 
 # Question 4
 print("Question 4")
+resultat_corr = stats.pearsonr(pib_complet, energie_complet)
+print("Correlation de Pearson :", resultat_corr.statistic)
 
 # Question 5
 print("Question 5")
+energie_predite = resultat.slope * np.array(pib_complet) + resultat.intercept
+plt.plot(pib_complet, energie_predite, color="red")
+plt.scatter(pib_complet, energie_complet)
+plt.title("PIB et consommation énergétique des pays (2022)")
+plt.xlabel("PIB (en dollars US courants)")
+plt.ylabel("Consommation énergétique (en kilogrammes équivalent pétrole)")
+plt.savefig("PIB-energie.png", bbox_inches="tight")
+plt.close()
 
 # Question 6
 print("Question 6")
