@@ -57,3 +57,5 @@ plt.close()
 
 # Question 6
 print("Question 6")
+classement = donnees.sort_values("PIB_2022", ascending=False)
+print(classement[["Nom_du_territoire", "PIB_2022", "Utilisation_d_energie_2022"]].head())
