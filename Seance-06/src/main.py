@@ -59,3 +59,45 @@ plt.close()
 print("Question 6")
 classement = donnees.sort_values("PIB_2022", ascending=False)
 print(classement[["Nom_du_territoire", "PIB_2022", "Utilisation_d_energie_2022"]].head())
+
+# Bonus
+import os
+
+def couplesComplets(donnees, annee):
+    colonne_pib = f"PIB_{annee}"
+    colonne_energie = f"Utilisation_d_energie_{annee}"
+    pib_complet = []
+    energie_complet = []
+    for pib, energie in zip(pd.to_numeric(donnees[colonne_pib], errors="coerce"),
+                            pd.to_numeric(donnees[colonne_energie], errors="coerce")):
+        if not np.isnan(pib) and not np.isnan(energie) :
+                pib_complet.append(pib)
+                energie_complet.append(energie)
+    return pib_complet, energie_complet
+os.makedirs("graphiques", exist_ok=True)
+resultats = []
+
+for annee in range(1962, 2023):
+    pib_annee, energie_annee = couplesComplets(donnees, annee)
+    reg = stats.linregress(pib_annee, energie_annee)
+    resultats.append({
+        "annee": annee,
+        "nb_pays": len(pib_annee),
+        "pente": reg.slope,
+        "ordonnee": reg.intercept,
+        "r": reg.rvalue,
+        "r2": reg.rvalue ** 2,
+    })
+
+    energie_predite = reg.slope * np.array(pib_annee) + reg.intercept
+    plt.plot(pib_annee, energie_predite, color="red")
+    plt.scatter(pib_annee, energie_annee)
+    plt.title(f"PIB et consommation énergétique des pays ({annee})")
+    plt.xlabel("PIB (en dollars US courants)")
+    plt.ylabel("Consommation énergétique (en kilogrammes équivalent pétrole)")
+    plt.savefig(f"graphiques/PIB-energie-{annee}.png", bbox_inches="tight")
+    plt.close()
+
+tableau = pd.DataFrame(resultats)
+tableau.to_csv("resultats-regression-1962-2022.csv", index=False)
+print(tableau)
