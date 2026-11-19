@@ -88,6 +88,16 @@ else:
 # Question 3
 print("Question 3")
 # Faire le test du chi2 avec les outils Scipy.stats
+resultatChi2 = scipy.stats.chi2_contingency(tableauDeContingence)
+
+print("χ² :", resultatChi2.statistic)
+print("p-value :", resultatChi2.pvalue)
+print("degrés de liberté :", resultatChi2.dof)
+
+if resultatChi2.pvalue < 0.05:
+    print("H0 rejetée : le choix du candidat dépend du département ")
+else:
+    print("H0 non rejetée : on ne peut pas montrer de lien entre le département et le choix du candidat")
 
 # Question 4
 print("Question 4")
