@@ -106,3 +106,14 @@ print("φ² =", round(phi2, 2))
 
 # Question bonus
 print("Question bonus")
+echantillons = ouvrirUnFichier("./data/Echantillonnage-100-Echantillons.csv")
+
+resultatAnova = scipy.stats.f_oneway(echantillons["Pour"], echantillons["Contre"], echantillons["Sans opinion"])
+
+print("F =", resultatAnova.statistic)
+print("p-value :", resultatAnova.pvalue)
+
+if resultatAnova.pvalue < 0.05:
+    print("H0 rejetée : en moyenne, les trois réponses ne recueillent pas le même nombre de personnes")
+else:
+    print("H0 non rejetée : on ne peut pas montrer de différence entre les moyennes des trois réponses")
