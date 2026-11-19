@@ -101,6 +101,8 @@ else:
 
 # Question 4
 print("Question 4")
+phi2 = (resultatChi2.statistic)/totalLignes
+print("φ² =", round(phi2, 2))
 
 # Question bonus
 print("Question bonus")
