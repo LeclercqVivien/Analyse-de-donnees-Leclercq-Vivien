@@ -200,3 +200,12 @@ print(acm.column_cosine_similarities(tdc).round(2))
 
 # Question bonus
 print("Question bonus")
+arbre = linkage(coordonnees[["F1", "F2", "F3"]], method="ward")
+plt.figure(figsize=(14, 6))
+dendrogram(arbre, labels=coordonnees.index.tolist(), leaf_font_size=5)
+plt.title("C.A.H. des États (Ward, facteurs F1 à F3 de l'A.C.P.)")
+plt.savefig("img/CAH-dendrogramme.png", dpi=150)
+plt.close()
+classes = pd.Series(fcluster(arbre, t=4, criterion="maxclust"), index=coordonnees.index)
+for numero in sorted(classes.unique()):
+    print(numero, classes[classes == numero].index.tolist())
