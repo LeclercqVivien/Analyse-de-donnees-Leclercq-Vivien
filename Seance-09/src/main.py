@@ -82,3 +82,14 @@ modeleSelection = regressionMultiple(yChiffreAffaires, xSelection)
 # Question 2 - Quatrième tiret
 print("Question 2 - Quatrième tiret")
 # Commentaire dans le rapport
+
+print("Question bonus")
+xToutes = geomarketing.drop(columns = ["enseigne", "ca"])
+modeleToutes = regressionMultiple(yChiffreAffaires, xToutes)
+comparaison = pd.DataFrame({
+    "Variables": [len(variablesRetenues), xToutes.shape[1]],
+    "R²": [modeleSelection.rsquared, modeleToutes.rsquared],
+    "R² ajusté": [modeleSelection.rsquared_adj, modeleToutes.rsquared_adj],
+    "AIC": [modeleSelection.aic, modeleToutes.aic]
+}, index = ["Sélection A.C.P.", "Toutes les variables"])
+print(comparaison.round(4))
