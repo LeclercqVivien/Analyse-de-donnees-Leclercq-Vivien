@@ -14,6 +14,15 @@ def ouvrirUnFichier(nom):
     with open(nom, "r", encoding = "utf-8") as fichier:
         contenu = pd.read_csv(fichier)
     return contenu
+def regressionMultiple(y, x):
+    modele = sm.OLS(y, sm.add_constant(x)).fit()
+    print("Coefficients :")
+    print(modele.params)
+    print("R² :", round(modele.rsquared, 4))
+    print(modele.summary())
+    print("p-values :")
+    print(modele.pvalues)
+    return modele
 
 # Question 1
 print("Question 1")
@@ -35,15 +44,21 @@ xTemperature = temperature[["Latitude", "Longitude", "Altitude"]]
 
 # Question 1 - Quatrième tiret
 print("Question 1 - Quatrième tiret")
+modeleTemperature = regressionMultiple(yTemperature, xTemperature)
 
 # Question 1 - Cinquième tiret
 print("Question 1 - Cinquième tiret")
+# Coefficients, R², résumé et p-values sont affichés par regressionMultiple()
 
 # Question 1 - Sixième tiret
 print("Question 1 - Sixième tiret")
+regressionSklearn = LinearRegression().fit(xTemperature, yTemperature)
+print("Coefficients :", regressionSklearn.coef_)
+print("Constante :", regressionSklearn.intercept_)
 
 # Question 1 - Septième tiret
 print("Question 1 - Septième tiret")
+# Commentaire dans le rapport
 
 # Question 2
 print("Question 2")
