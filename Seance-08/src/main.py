@@ -142,33 +142,61 @@ plt.close()
 print("Question 2 : Analyse factorielle de correspondances multiples")
 # Analyse factorielle de correspondances multiples
 # Question 2a
-
 # Question 2b
+chiens = ouvrirUnFichier("./data/chiens.csv")
+races = chiens["Race"]
+variables = chiens[["Taille", "Poids", "Vitesse", "Intelligence", "Affection", "Agressivité", "Fonction", "Origine"]]
 
 # Question 2c
 print("Question 2c")
 # Calcul du tableau disjonctif complet
+tdc = pd.get_dummies(variables, dtype=int)
+tdc.index = races
+print(tdc)
 
 # Question 2d
 print("Question 2d")
+acm = prince.MCA(n_components=8, one_hot=False, random_state=0)
+acm = acm.fit(tdc)
 
 # Question 2e
 print("Question 2e")
 # Calcul des valeurs propres
+print(acm.eigenvalues_summary)
 
 # Question 2f
 print("Question 2f")
 # Coordonnées des lignes et des colonnes
+coordonneesLignes = acm.row_coordinates(tdc)
+coordonneesColonnes = acm.column_coordinates(tdc)
+print(coordonneesLignes.round(2))
+print(coordonneesColonnes.round(2))
 
 # Question 2g
 print("Question 2g")
 # Visualiser les deux premiers facteurs
+plt.figure(figsize=(10, 8))
+plt.scatter(coordonneesLignes[0], coordonneesLignes[1], s=12, color="steelblue", label="Races")
+for race in coordonneesLignes.index:
+    plt.annotate(race, (coordonneesLignes.loc[race, 0], coordonneesLignes.loc[race, 1]), fontsize=7, color="steelblue")
+plt.scatter(coordonneesColonnes[0], coordonneesColonnes[1], s=12, color="firebrick", marker="^", label="Modalités")
+for modalite in coordonneesColonnes.index:
+    plt.annotate(modalite, (coordonneesColonnes.loc[modalite, 0], coordonneesColonnes.loc[modalite, 1]), fontsize=7, color="firebrick")
+plt.axhline(0, color="grey", linewidth=0.5)
+plt.axvline(0, color="grey", linewidth=0.5)
+plt.xlabel("F1")
+plt.ylabel("F2")
+plt.title("A.C.M. des races de chiens : deux premiers facteurs")
+plt.legend()
+plt.savefig("img/ACM-facteurs-1-2.png", dpi=150)
+plt.close()
 
 # Question 2h
 print("Question 2h")
 # Calculer la contribution de l'A.C.M. avec `Prince` des lignes
-
 # Calculer la contribution de l'A.C.M. avec `Prince` des colonnes
+print(acm.row_cosine_similarities(tdc).round(2))
+print(acm.column_cosine_similarities(tdc).round(2))
 
 # Question bonus
 print("Question bonus")
