@@ -62,15 +62,23 @@ print("Question 1 - Septième tiret")
 
 # Question 2
 print("Question 2")
+geomarketing = ouvrirUnFichier("./data/geomarketing.csv")
 
 # Question 2 - Premier tiret
 print("Question 2 - Premier tiret")
+# L'A.C.P. a déjà été faite : elle fournit la liste des variables retenues
 
 # Question 2 - Deuxième tiret
 print("Question 2 - Deuxième tiret")
+yChiffreAffaires = geomarketing["ca"]
+variablesRetenues = ["surface_totale", "potentiel_Z20", "nb_primaire_Z10", "nb_primaire_Z20", "nb_gsa_Z10",
+                     "nb_pharmacie_Z5", "nb_conc2_Z10", "nb_conc2_Z20", "P10_POP_Z15", "P10_MEN_Z10"]
+xSelection = geomarketing[variablesRetenues]
 
 # Question 2 - Troisième tiret
 print("Question 2 - Troisième tiret")
+modeleSelection = regressionMultiple(yChiffreAffaires, xSelection)
 
 # Question 2 - Quatrième tiret
 print("Question 2 - Quatrième tiret")
+# Commentaire dans le rapport
